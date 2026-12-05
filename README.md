@@ -1,73 +1,71 @@
-# React + TypeScript + Vite
+# ConectaETEC
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Plataforma de apoio e comunidade para os alunos da ETEC de Peruíbe — para aproximar alunos, projetos e oportunidades dentro da escola.
 
-Currently, two official plugins are available:
+## O que é
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+O ConectaETEC reúne em um só lugar o que hoje fica espalhado: informações sobre cursos, uma área para explorar a comunidade e um assistente virtual de apoio escolar e emocional.
 
-## React Compiler
+## Funcionalidades
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Home:** apresentação da plataforma e acesso rápido às seções.
+- **Explorar:** descubra projetos e pessoas da comunidade.
+- **Comunidade:** área de interação entre alunos, com chat de apoio.
+- **Cursos da ETEC:** página com os cursos oferecidos.
+- **Autenticação:** login e cadastro (sessão guardada localmente).
+- **ChatAI — assistente virtual:** chat de apoio emocional e escolar, feito para conversar sobre dúvidas da escola, dificuldades nos estudos e encorajamento. Quando identifica que a pessoa precisa de ajuda profissional, sugere procurar um psicólogo — sem dar diagnósticos.
 
-## Expanding the ESLint configuration
+O assistente roda localmente com Ollama, sem depender de API paga.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- React 19 + TypeScript + Vite
+- React Router 7
+- Tailwind CSS 4
+- lucide-react (ícones)
+- Ollama + Llama 3.2 (assistente virtual, local)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Como rodar
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1. Assistente virtual (Ollama)
+
+Instale o Ollama e baixe o modelo:
+
+```bash
+ollama pull llama3.2
+ollama serve
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+O Ollama precisa estar rodando em `http://localhost:11434`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Detalhes completos em `OLLAMA_SETUP.md`.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 2. Projeto
+
+```bash
+npm install
+npm run dev
 ```
+
+Abra `http://localhost:5173`.
+
+Na página Comunidade, clique em “Quer conversar?” para abrir o chat com a IA.
+
+## Estrutura
+
+```
+src/
+├── pages/       # Home, Explore, Comunity, Auth, CursosEtecPage
+├── components/  # Navbar, ChatAI
+└── assets/      # imagens e logo
+```
+
+## Próximos passos
+
+- [ ] Persistir usuários e posts em backend/banco de dados
+- [ ] Melhorar a autenticação (hoje a sessão é local)
+- [ ] Publicar uma versão de demonstração
+
+## Autor
+
+João Victor Muniz — estudante do 3º ano do curso técnico em ADS na ETEC de Peruíbe.
